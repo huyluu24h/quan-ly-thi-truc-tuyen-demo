@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Ngân hàng đề{% endblock %}
+{% block content %}
+<div class="top">
+    <div>
+        <h2>Tạo ngân hàng đề</h2>
+        <p class="muted">
+            Giáo viên upload đề Word/PDF. Hệ thống tách câu giống Bảng điều khiển
+            nhưng lưu vào ngân hàng để chọn lại khi cần.
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Upload đề vào ngân hàng</h3>
+    <form method="post" enctype="multipart/form-data" class="registration-form">
+        <div>
+            <label>Tên ngân hàng / tên đề nguồn</label>
+            <input name="title" placeholder="Ví dụ: Ngân hàng Giải tích 12">
+        </div>
+        <div>
+            <label>File Word/PDF</label>
+            <input type="file" name="file" accept=".docx,.pdf" required>
+        </div>
+        <div class="form-full">
+            <button class="btn" type="submit">
+                Phân tích và đưa vào ngân hàng
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="grid">
+{% for s in sources %}
+    <div class="card">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.question_count }} câu</p>
+        <p class="muted">{{ s.source_file }} · {{ s.created_at }}</p>
+
+        <a class="btn"
+           href="{{ url_for('question_bank_detail',source_id=s.id) }}">
+            Xem / chọn câu
+        </a>
+
+        <form method="post"
+              action="{{ url_for('delete_question_bank',source_id=s.id) }}"
+              style="display:inline"
+              onsubmit="return confirm('Xóa ngân hàng đề này?');">
+            <button class="btn btn-danger">Xóa ngân hàng</button>
+        </form>
+    </div>
+{% else %}
+    <div class="empty">Chưa có ngân hàng đề.</div>
+{% endfor %}
+</div>
+{% endblock %}

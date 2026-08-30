@@ -1,0 +1,2346 @@
+*{box-sizing:border-box}
+:root{--font:"Times New Roman",Times,serif;--size:13.5pt;--blue:#1264c8;--border:#dce4ee}
+html,body,button,input,select,textarea{font-family:var(--font);font-size:var(--size)}
+body{margin:0;background:#f5f7fb;color:#182230;line-height:1.55}
+header{min-height:64px;background:#123d6b;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%}header a{color:white;text-decoration:none}.brand{font-size:18pt;font-weight:bold}
+main{max-width:1200px;margin:24px auto;padding:0 16px}.card,.hero{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:0 4px 16px #0000000b;margin-bottom:16px}.hero{text-align:center;padding:55px 20px}.narrow{max-width:520px;margin:auto}
+label{display:block;font-weight:bold;margin:10px 0 6px}input,select,textarea{width:100%;padding:9px 11px;border:1px solid #cdd7e2;border-radius:8px;background:white}.btn{display:inline-block;border:0;background:var(--blue);color:white;padding:10px 16px;border-radius:8px;text-decoration:none;cursor:pointer;margin-top:8px}.secondary{background:#516b86}.success{background:#168348}.danger{background:#b52a2a}.top,.exam-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.flash{background:#fff4d6;border:1px solid #ebd28a;padding:12px;border-radius:8px;margin-bottom:15px}.muted{color:#687789}.empty{text-align:center;padding:35px;border:1px dashed #b8c3d1;border-radius:12px;background:white}
+.part-card{border-left:5px solid var(--blue);padding:12px 14px;background:#f7fbff;border-radius:8px;margin:12px 0}.part-title{font-weight:bold;font-size:15pt}.qtitle{font-weight:bold}.blocks{display:flex;align-items:center;flex-wrap:wrap;gap:2px;line-height:1.5}.stem{font-size:var(--size);margin:10px 0 16px}.textblock{font-family:var(--font);font-size:var(--size);white-space:pre-wrap}
+/* MathType preview is an image. Its internal font cannot be changed by CSS, so its displayed height is normalized to the same visual height as 13.5pt Times New Roman text. */
+.formula{display:inline-block;width:auto;height:18px;max-height:18px;max-width:100%;object-fit:contain;vertical-align:-.28em;margin:0 2px}.stem .formula{height:18px;max-height:18px}.formula-block{font-size:var(--size);line-height:1.55}
+/* Every figure occupies its own horizontal row and keeps the original aspect ratio. */
+.figure-wrap{display:block;width:100%;text-align:center;clear:both;margin:14px 0}.figure{display:block;width:auto;height:auto;max-width:100%;object-fit:contain;margin:0 auto}
+.options{display:grid;gap:10px}.preview-option{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:10px}.preview-option input{width:auto}.opt-key{font-weight:bold;min-width:22px}.answer{width:100%;background:white;border:1px solid var(--border);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}.answer:hover,.answer.selected{border-color:var(--blue);background:#eef6ff}.choice-label{min-width:29px;height:29px;border:1px solid #aeb9c7;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:bold}.answer.selected .choice-label{background:var(--blue);color:white;border-color:var(--blue)}
+.student-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.question-nav{position:sticky;top:18px;align-self:start}.question-nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.question-nav a{display:flex;align-items:center;justify-content:center;height:38px;border:1px solid var(--border);border-radius:7px;text-decoration:none;color:#182230;background:white}.question-nav a.current{background:var(--blue);color:white;border-color:var(--blue)}.exam-meta{padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:14px}.student-question-header{color:var(--blue);font-weight:bold}.submit{position:sticky;bottom:15px;float:right}.score{font-size:40pt;font-weight:bold;color:var(--blue)}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.table-wrap{overflow:auto}.status-published{color:#168348;font-weight:bold}.status-draft{color:#a56b00;font-weight:bold}.section-badge{display:inline-block;background:#eaf3ff;color:#145cae;padding:4px 8px;border-radius:6px;font-weight:bold;margin-right:6px}
+@media(max-width:800px){.student-layout{grid-template-columns:1fr}.question-nav{position:static}.form-grid{grid-template-columns:1fr 1fr}.top,.exam-head{flex-direction:column;align-items:flex-start}.figure{max-height:360px}}
+.format-help{background:#f7fbff;border:1px solid var(--border);padding:12px;border-radius:10px;margin:14px 0;line-height:1.8}.format-help code,.short-help code{background:#eef2f7;padding:2px 6px;border-radius:5px}.answer-status{margin-top:12px;padding:9px 11px;border-radius:8px;background:#f7fbff;color:#38536f}.tf-list{display:grid;gap:10px}.tf-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:12px}.tf-statement{display:flex;gap:10px;align-items:flex-start}.tf-choice{width:150px}.short-help{margin:10px 0;color:#526274}.short-input{max-width:360px}.essay-input{min-height:180px}.center{text-align:center}
+@media(max-width:650px){.tf-row{grid-template-columns:1fr}.tf-choice{width:100%}.formula{max-width:90vw}.figure{max-height:300px}}
+
+/* Hình có display_width_px/display_height_px sẽ nhận đúng kích thước Word qua inline style; max-width chỉ bảo vệ màn hình nhỏ. */
+.result-table{width:100%;border-collapse:collapse}.result-table th,.result-table td{border:1px solid var(--border);padding:8px;vertical-align:top}.result-table th{background:#f7fbff}
+
+/* V5.11.3: công thức inline cao 18px ≈ cỡ chữ 13.5pt; hình giữ nguyên tỉ lệ. */
+.formula{object-fit:contain;vertical-align:-0.18em}
+.figure{max-width:100%;height:auto}
+
+/* V5.11.4 PDF FORMULA
+   Công thức được crop trực tiếp từ PDF và hiển thị ở chiều cao
+   tương đương 13.5pt Times New Roman. */
+.formula{
+    display:inline-block;
+    width:auto;
+    height:18px;
+    max-height:18px;
+    max-width:100%;
+    object-fit:contain;
+    vertical-align:-0.22em;
+    margin:0 3px;
+}
+.figure-wrap{
+    display:block;
+    width:100%;
+    text-align:center;
+    clear:both;
+    margin:14px 0;
+}
+.figure{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:100%;
+    object-fit:contain;
+    margin:0 auto;
+}
+
+/* V5.11.5 — formula visual scale, 13.5pt TNR. */
+.formula{height:21px;max-height:21px;width:auto;object-fit:contain;vertical-align:-0.28em;margin:0 3px}
+.figure{max-width:100%;height:auto}
+
+/* ==========================================================
+   V5.11.6 — ĐỒNG BỘ CỠ CHỮ VÀ CÔNG THỨC
+   Times New Roman 13.5pt = khoảng 18px.
+   Công thức đơn giản mặc định 18px; công thức phân số/căn dùng
+   chiều cao gốc từ Word/PDF để glyph bên trong không bị thu nhỏ.
+   ========================================================== */
+.formula{
+    display:inline-block;
+    width:auto;
+    max-width:100%;
+    object-fit:contain;
+    vertical-align:-0.22em;
+    margin:0 2px;
+}
+.textblock,.stem,.blocks,.options,.tf-list{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+}
+
+/* V5.11.7: MathType/PDF raster có padding nội tại; tăng box để
+   glyph chữ/số/ký hiệu cân với Times New Roman 13.5pt. */
+.formula{width:auto!important;min-height:22px;max-width:100%;
+object-fit:contain;vertical-align:-0.28em}
+
+
+/* ==========================================================
+   V5.11.8 — GIAO DIỆN ĐIỆN THOẠI / TABLET
+   Mục tiêu:
+   - Học sinh đăng nhập dễ trên điện thoại.
+   - Đề không tràn ngang.
+   - Công thức/hình co vừa màn hình nhưng không méo.
+   - Nút chọn đáp án đủ lớn để bấm bằng ngón tay.
+   - Thanh câu hỏi và nút Nộp bài dễ thao tác.
+   ========================================================== */
+
+html{
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+img,
+.figure,
+.formula{
+    max-width:100% !important;
+}
+
+.question-card,
+.card,
+.exam-card,
+.option,
+.tf-item{
+    box-sizing:border-box;
+}
+
+input,
+button,
+select,
+textarea{
+    font:inherit;
+}
+
+/* Tránh iPhone tự zoom khi focus input nếu font < 16px */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea,
+select{
+    font-size:16px;
+}
+
+/* Vùng bấm lớn, phù hợp cảm ứng */
+.option label,
+.tf-item label,
+.choice-label{
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"]{
+    width:20px;
+    height:20px;
+    flex:0 0 auto;
+}
+
+/* Nút trên mobile */
+.btn,
+button{
+    min-height:44px;
+    touch-action:manipulation;
+}
+
+/* Công thức/hình không làm tràn ngang.
+   V5.20.8: KHÔNG ép height:auto để không phá display_height_px của parser. */
+.formula{
+    width:auto !important;
+    max-width:100% !important;
+    object-fit:contain;
+}
+
+.figure-wrap{
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+}
+
+.figure{
+    max-width:100% !important;
+    height:auto !important;
+}
+
+/* Bảng có thể cuộn ngang trên điện thoại */
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+}
+
+.result-table{
+    min-width:720px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px){
+
+    body{
+        margin:0;
+        padding:0;
+        font-size:13.5pt;
+    }
+
+    .container,
+    main,
+    .main,
+    .page,
+    .content{
+        width:100% !important;
+        max-width:100% !important;
+        padding-left:10px !important;
+        padding-right:10px !important;
+        box-sizing:border-box;
+    }
+
+    .top,
+    .header-row,
+    .toolbar{
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+    }
+
+    .top .btn,
+    .header-row .btn,
+    .toolbar .btn{
+        width:100%;
+    }
+
+    /* Khung đăng nhập */
+    .login-card,
+    .auth-card{
+        width:calc(100% - 24px) !important;
+        max-width:440px !important;
+        margin:24px auto !important;
+        padding:18px !important;
+        box-sizing:border-box;
+    }
+
+    .login-card input,
+    .auth-card input{
+        width:100%;
+        min-height:46px;
+        box-sizing:border-box;
+    }
+
+    /* Đề thi */
+    .exam-layout{
+        display:block !important;
+    }
+
+    .exam-main,
+    .exam-content{
+        width:100% !important;
+        max-width:100% !important;
+    }
+
+    .exam-sidebar,
+    .question-nav,
+    .question-index{
+        position:static !important;
+        width:100% !important;
+        max-width:100% !important;
+        margin-bottom:10px;
+    }
+
+    /* Danh sách số câu theo dạng hàng ngang cuộn được */
+    .question-nav,
+    .question-index{
+        display:flex !important;
+        flex-wrap:nowrap !important;
+        overflow-x:auto;
+        gap:6px;
+        padding:8px 2px;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .question-nav a,
+    .question-index a,
+    .qnav{
+        min-width:42px;
+        min-height:42px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex:0 0 auto;
+    }
+
+    .question-card,
+    .card{
+        width:100% !important;
+        max-width:100% !important;
+        padding:12px !important;
+        margin:10px 0 !important;
+        border-radius:10px;
+    }
+
+    .stem,
+    .textblock,
+    .blocks,
+    .options,
+    .tf-list{
+        font-size:13.5pt !important;
+        line-height:1.5;
+        overflow-wrap:anywhere;
+        word-break:normal;
+    }
+
+    .option,
+    .tf-item{
+        padding:10px 8px !important;
+        margin:7px 0 !important;
+    }
+
+    /* Ô trả lời ngắn */
+    .short-answer,
+    input.short-answer,
+    .answer-input{
+        width:100% !important;
+        min-height:46px;
+        font-size:18px !important;
+        box-sizing:border-box;
+    }
+
+    /* Nút nộp bài nổi phía dưới, nhưng không che nội dung */
+    .submit-area,
+    .exam-actions{
+        position:sticky;
+        bottom:0;
+        z-index:20;
+        background:rgba(255,255,255,.96);
+        padding:8px 0 max(8px, env(safe-area-inset-bottom));
+        backdrop-filter:blur(6px);
+    }
+
+    .submit-area .btn,
+    .exam-actions .btn,
+    button[type="submit"]{
+        width:100%;
+    }
+
+    /* Hình và công thức */
+    .figure-wrap{
+        text-align:center;
+        overflow-x:auto;
+    }
+
+    .figure{
+        margin-left:auto !important;
+        margin-right:auto !important;
+    }
+
+    /* Tiêu đề phần */
+    h1{font-size:1.45rem;}
+    h2{font-size:1.28rem;}
+    h3{font-size:1.12rem;}
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 420px){
+    .container,
+    main,
+    .main,
+    .page,
+    .content{
+        padding-left:7px !important;
+        padding-right:7px !important;
+    }
+
+    .question-card,
+    .card{
+        padding:10px !important;
+    }
+
+    .stem,
+    .textblock,
+    .blocks,
+    .options,
+    .tf-list{
+        font-size:13pt !important;
+    }
+}
+
+/* ==========================================================
+   V5.11.9 — CÂN CỠ CHỮ/SỐ/KÝ HIỆU TRONG CÔNG THỨC
+   Chữ đề: Times New Roman 13.5pt.
+   Formula raster có padding nội tại nên cần box lớn hơn 18px.
+   Mức cơ sở mới: 25px; công thức phân số/căn dùng metadata gốc
+   đã được scale trong app.py. Không ép chiều rộng.
+   ========================================================== */
+.formula{
+    width:auto !important;
+    min-height:25px !important;
+    max-width:100% !important;
+    object-fit:contain;
+    vertical-align:-0.32em;
+    margin:0 2px;
+}
+
+/* ==========================================================
+   V5.12.0 — HIỂN THỊ CÔNG THỨC
+   Kích thước Word/PDF được quyết định RIÊNG trong app.py.
+   CSS chỉ căn baseline, không ép min-height toàn cục nữa.
+   ========================================================== */
+.formula{
+    min-height:0 !important;
+    height:auto;
+    width:auto !important;
+    max-width:100% !important;
+    object-fit:contain;
+    vertical-align:-0.24em;
+}
+
+/* ==========================================================
+   V5.12.3 — CSS CHỈ CĂN DÒNG, KHÔNG ÉP CỠ CHUNG
+   Cỡ công thức được quyết định riêng trong app.py:
+     WORD: ~18px, scale 0.98
+     PDF : ~25px, scale 1.22
+   ========================================================== */
+.formula{
+    min-height:0 !important;
+    width:auto !important;
+    max-width:100% !important;
+    object-fit:contain;
+    vertical-align:-0.25em;
+}
+
+/* V5.12.4 — nút xóa đề */
+.btn-danger{
+    background:#b42318;
+    color:#fff;
+    border:1px solid #b42318;
+}
+.btn-danger:hover{
+    filter:brightness(.92);
+}
+
+
+/* ==========================================================
+   V5.13.0 — GIAO DIỆN HỆ THỐNG + MENU DỌC BÊN PHẢI
+   ========================================================== */
+:root{
+    --side-width:220px;
+    --side-bg:#e7e7ff;
+    --side-card:#ffffff;
+    --side-border:#d9dcf4;
+    --site-blue:#1769d2;
+    --site-text:#1d2433;
+}
+
+.site-body{
+    margin:0;
+    min-height:100vh;
+    background:#f5f7fb;
+    color:var(--site-text);
+}
+
+.right-sidebar{
+    position:fixed;
+    right:0;
+    top:0;
+    bottom:0;
+    width:var(--side-width);
+    padding:18px 14px;
+    box-sizing:border-box;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#dfdfff,#ececff);
+    border-left:1px solid #d2d6f3;
+    z-index:100;
+}
+
+.sidebar-logo-link{
+    display:block;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.sidebar-logo{
+    width:150px;
+    max-width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:50%;
+    border:2px solid #1686d9;
+    background:#fff;
+}
+
+.side-menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.side-menu-item,
+.side-dropdown > summary{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:50px;
+    padding:10px 12px;
+    box-sizing:border-box;
+    border-radius:9px;
+    background:var(--side-card);
+    border:1px solid var(--side-border);
+    color:#20242d;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    list-style:none;
+    box-shadow:0 2px 7px rgba(44,52,90,.06);
+}
+
+.side-dropdown > summary::-webkit-details-marker{
+    display:none;
+}
+
+.side-dropdown > summary::after{
+    content:"▾";
+    margin-left:8px;
+    font-size:.8em;
+}
+
+.side-dropdown[open] > summary::after{
+    content:"▴";
+}
+
+.side-submenu{
+    margin-top:7px;
+    padding:7px;
+    border-radius:8px;
+    background:rgba(255,255,255,.55);
+}
+
+.side-submenu a{
+    display:block;
+    padding:10px;
+    margin:3px 0;
+    border-radius:7px;
+    text-decoration:none;
+    color:#273552;
+    background:#fff;
+}
+
+.admin-menu-link,
+.admin-login-small{
+    display:block;
+    margin-top:16px;
+    text-align:center;
+    text-decoration:none;
+}
+
+.admin-login-small{
+    font-size:.78rem;
+    color:#6d7190;
+}
+
+.site-content{
+    min-height:100vh;
+    margin-right:var(--side-width);
+}
+
+.top-header{
+    min-height:64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    padding:12px 24px;
+    box-sizing:border-box;
+    background:#fff;
+    border-bottom:1px solid #e5e8ef;
+}
+
+.main-content{
+    width:min(1180px,calc(100% - 30px));
+    margin:0 auto;
+    padding:24px 0 50px;
+}
+
+.user-box{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.hero-card{
+    padding:38px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#ffffff,#eef4ff);
+    border:1px solid #dfe6f2;
+    box-shadow:0 12px 34px rgba(32,55,99,.08);
+}
+
+.hero-card h1{
+    max-width:780px;
+    margin:8px 0 14px;
+    font-size:clamp(1.7rem,3vw,2.7rem);
+    line-height:1.16;
+}
+
+.hero-card p{
+    max-width:760px;
+    line-height:1.7;
+}
+
+.eyebrow{
+    color:var(--site-blue);
+    font-weight:700;
+    letter-spacing:.08em;
+    font-size:.8rem;
+}
+
+.hero-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+    margin-top:18px;
+}
+
+.feature-card{
+    background:#fff;
+    border:1px solid #e1e5ed;
+    border-radius:14px;
+    padding:20px;
+}
+
+.registration-card{
+    max-width:820px;
+    margin:0 auto;
+}
+
+.registration-form{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.registration-form > div{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.registration-form .form-full{
+    grid-column:1/-1;
+}
+
+.registration-form small{
+    color:#697386;
+    line-height:1.4;
+}
+
+.info-box{
+    margin-top:14px;
+    padding:12px;
+    border-radius:8px;
+    background:#edf6ff;
+    border:1px solid #cbe4ff;
+}
+
+.status-rejected{
+    color:#a12424;
+    font-weight:700;
+}
+
+.admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+}
+
+.admin-actions form{
+    margin:0;
+}
+
+.contact-list{
+    padding:12px 0;
+}
+
+@media (max-width:900px){
+    :root{
+        --side-width:180px;
+    }
+
+    .sidebar-logo{
+        width:125px;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width:700px){
+    .right-sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        border-left:0;
+        border-bottom:1px solid #d2d6f3;
+    }
+
+    .sidebar-logo{
+        width:115px;
+    }
+
+    .site-content{
+        margin-right:0;
+    }
+
+    .side-menu{
+        max-width:520px;
+        margin:0 auto;
+    }
+
+    .main-content{
+        width:calc(100% - 18px);
+        padding-top:12px;
+    }
+
+    .top-header{
+        padding:10px 12px;
+        flex-wrap:wrap;
+    }
+
+    .hero-card{
+        padding:22px 16px;
+    }
+
+    .registration-form{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ==========================================================
+   V5.14.0 — CHUYỂN MENU SANG BÊN TRÁI
+   ========================================================== */
+.left-sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:var(--side-width);
+    padding:18px 14px;
+    box-sizing:border-box;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#dfdfff,#ececff);
+    border-right:1px solid #d2d6f3;
+    z-index:100;
+}
+
+.site-content{
+    margin-left:var(--side-width) !important;
+    margin-right:0 !important;
+}
+
+.intro-home{
+    min-height:280px;
+}
+
+.admin-intro-text{
+    margin-top:18px;
+    font-family:"Times New Roman",Times,serif;
+    font-size:14pt;
+    line-height:1.7;
+    white-space:normal;
+}
+
+.two-cols{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+@media (max-width:700px){
+    .left-sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        border-right:0;
+        border-bottom:1px solid #d2d6f3;
+    }
+
+    .site-content{
+        margin-left:0 !important;
+    }
+
+    .two-cols{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ==========================================================
+   V5.15.0 — NGÂN HÀNG ĐỀ + TẠO ĐỀ LATEX
+   ========================================================== */
+.bank-select{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    padding:10px;
+    border-radius:8px;
+    background:#f2f7ff;
+}
+.bank-select input{
+    width:22px;
+    height:22px;
+}
+.bank-question-card{
+    border-left:4px solid #4788d8;
+}
+.latex-inline{
+    display:inline-block;
+    margin:0 2px;
+}
+.latex-display{
+    overflow-x:auto;
+    padding:6px 0;
+}
+.manual-question-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+.manual-option-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+.manual-option-grid label{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    font-weight:700;
+}
+.manual-option-grid textarea{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+}
+.manual-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+@media(max-width:700px){
+    .manual-option-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ==========================================================
+   V5.15.1 — CÁC CHỨC NĂNG GIÁO VIÊN/HỌC SINH NẰM TRÊN TRANG
+   Menu trái chỉ còn các mục cấp 1.
+   ========================================================== */
+.portal-hero{
+    margin-bottom:18px;
+    padding:26px 28px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#fff,#eef4ff);
+    border:1px solid #dfe6f2;
+}
+.portal-hero h1{
+    margin:6px 0;
+}
+.portal-hero p{
+    margin:5px 0 0;
+    line-height:1.6;
+}
+.portal-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+.student-portal-grid{
+    max-width:900px;
+}
+.portal-box{
+    position:relative;
+    padding:22px;
+    border-radius:14px;
+    background:#fff;
+    border:1px solid #dfe5ef;
+    box-shadow:0 7px 22px rgba(30,53,88,.06);
+}
+.portal-box h3{
+    margin:4px 0 8px;
+}
+.portal-box p{
+    min-height:50px;
+    line-height:1.55;
+}
+.portal-number{
+    font-weight:800;
+    font-size:.82rem;
+    letter-spacing:.08em;
+    color:#3076c9;
+}
+.auth-choice-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    max-width:900px;
+}
+.portal-info{
+    max-width:900px;
+    margin-bottom:16px;
+}
+@media(max-width:760px){
+    .portal-grid,
+    .auth-choice-grid{
+        grid-template-columns:1fr;
+    }
+    .portal-box p{
+        min-height:0;
+    }
+}
+
+/* V5.16.0 — Câu hỏi bản nháp AI */
+.ai-draft-question{margin:12px 0;padding:14px;border:1px solid #dfe5ef;border-radius:10px;background:#fff}
+.ai-draft-stem,.ai-draft-options>div{font-family:"Times New Roman",Times,serif;font-size:13.5pt;line-height:1.55}
+.ai-draft-options>div{padding:5px 0}
+
+/* V5.16.3 — AI công thức toán + tài liệu */
+.ai-question-card{border-left:4px solid #3478c7}
+.ai-part-name{font-weight:700;margin-bottom:8px}
+.ai-math-text,.ai-rendered-option{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+    line-height:1.65
+}
+.ai-rendered-option{padding:5px 0}
+.ai-edit-details{margin-top:12px;border-top:1px dashed #d6dbe5;padding-top:10px}
+.ai-edit-details>summary{cursor:pointer;font-weight:600;color:#315f9a}
+.document-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* V5.16.4 — Nhóm câu AI theo từng phần */
+.ai-section-heading{
+    margin:-4px 0 14px;
+    padding:10px 12px;
+    border-radius:8px;
+    background:#edf4ff;
+    font-weight:800;
+    font-size:1.05rem;
+}
+
+/* V5.16.4 — Xem tài liệu */
+.document-pdf-frame{
+    width:100%;
+    height:78vh;
+    min-height:620px;
+    border:1px solid #d8dee8;
+    border-radius:8px;
+    background:#fff;
+}
+.document-image-wrap{
+    text-align:center;
+    overflow:auto;
+}
+.document-preview-image{
+    max-width:100%;
+    height:auto;
+}
+.document-text-preview{
+    white-space:pre-wrap;
+    word-break:break-word;
+    font-family:Consolas,monospace;
+    line-height:1.55;
+    max-height:75vh;
+    overflow:auto;
+}
+@media(max-width:700px){
+    .document-pdf-frame{
+        min-height:500px;
+        height:72vh;
+    }
+}
+
+/* ==========================================================
+   V5.17.0 — NEWS
+   ========================================================== */
+.home-news-section{margin-top:24px}
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+.news-card{
+    overflow:hidden;
+    border-radius:14px;
+    background:#fff;
+    border:1px solid #dfe5ee;
+    box-shadow:0 8px 24px rgba(26,48,80,.06);
+}
+.news-image,.news-video{
+    display:block;
+    width:100%;
+    max-height:430px;
+    object-fit:contain;
+    background:#f1f3f6;
+}
+.news-body{padding:18px}
+.news-body h3{margin:0 0 6px}
+.news-body p{line-height:1.65}
+.news-admin-list{display:flex;flex-direction:column;gap:8px}
+.news-admin-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px;
+    border:1px solid #e0e5ed;
+    border-radius:8px;
+}
+
+/* ==========================================================
+   V5.17.0 — SHUFFLE EXAM
+   ========================================================== */
+.shuffle-actions{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.shuffle-actions form{margin:0}
+.shuffle-part-title{
+    margin:22px 0 10px;
+    padding:12px 15px;
+    border-radius:10px;
+    background:#eaf3ff;
+    font-weight:800;
+    font-size:1.08rem;
+}
+.shuffle-question .qtitle{
+    font-weight:700;
+    margin-bottom:7px;
+}
+.teacher-answer{
+    margin-top:12px;
+    border-top:1px dashed #ccd5e1;
+    padding-top:8px;
+}
+@media(max-width:760px){
+    .news-grid{grid-template-columns:1fr}
+}
+@media print{
+    .left-sidebar,.top-header,.no-print{display:none !important}
+    .site-content{margin:0 !important}
+    .main-content{width:100% !important;padding:0 !important}
+    .card{box-shadow:none !important;border:0 !important}
+}
+
+.active-user-bar{position:fixed;top:0;right:0;z-index:1000;display:flex;gap:16px;align-items:center;padding:10px 20px;background:rgba(255,255,255,.94);border:1px solid #dfe6ef;border-radius:0 0 0 14px;box-shadow:0 4px 18px rgba(20,40,70,.08)}
+.active-user-bar a{font-weight:800;text-decoration:none}
+.site-footer{padding:18px;text-align:center;font-weight:700;color:#526174;border-top:1px solid #dfe6ef;background:rgba(255,255,255,.9)}
+.exam-meta-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editable-preview{outline:2px dashed #4d8bd6;background:#fffbe8;border-radius:4px}
+.portal-hero{background-image:linear-gradient(rgba(244,249,255,.88),rgba(244,249,255,.88)),url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center}
+@media(max-width:760px){.exam-meta-form{grid-template-columns:1fr}}
+
+/* ==========================================================
+   V5.19.0 — MENU NGANG TRÊN CÙNG, LIỀN VỚI MENU TRÁI
+   ========================================================== */
+.active-user-bar{
+    position:fixed;
+    top:0;
+    left:var(--side-width);
+    right:0;
+    z-index:1200;
+    min-height:56px;
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:8px 20px;
+    border-radius:0;
+    border:0;
+    border-bottom:1px solid #cbd9ee;
+    background:linear-gradient(90deg,rgba(237,244,255,.98),rgba(255,255,255,.98));
+    box-shadow:0 4px 18px rgba(29,66,115,.08);
+    backdrop-filter:blur(12px);
+}
+.site-content{padding-top:56px}
+.topbar-left,.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.online-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:#17a65b;
+    box-shadow:0 0 0 4px rgba(23,166,91,.12);
+}
+.topbar-user{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+.role-pill{
+    padding:4px 9px;
+    border-radius:999px;
+    background:#e5efff;
+    color:#285a9b;
+    font-size:.82rem;
+    font-weight:800;
+}
+.live-clock{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 10px;
+    border-radius:10px;
+    background:#fff;
+    border:1px solid #dce6f3;
+    font-variant-numeric:tabular-nums;
+}
+.topbar-icon-btn,.topbar-logout{
+    min-height:38px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    border-radius:10px;
+}
+.topbar-icon-btn{
+    width:40px;
+    border:1px solid #d7e1ef;
+    background:#fff;
+    cursor:pointer;
+}
+.topbar-logout{
+    padding:7px 12px;
+    background:#fff2f0;
+    color:#a22c21;
+    border:1px solid #f0cbc6;
+    text-decoration:none;
+    font-weight:800;
+}
+
+/* Dark mode nhẹ, không thay đổi layout đề thi */
+html.app-dark body{background:#18202b;color:#e8eef6}
+html.app-dark .site-content,
+html.app-dark .main-content{background-color:#18202b}
+html.app-dark .card,
+html.app-dark .portal-box,
+html.app-dark .active-user-bar{background:#202a36;color:#e8eef6;border-color:#344252}
+html.app-dark .live-clock,
+html.app-dark .topbar-icon-btn{background:#263240;color:#e8eef6;border-color:#3a4b5e}
+
+/* ==========================================================
+   V5.19.0 — CÔNG THỨC THEO LOGIC V5.12.x
+   - app.py quyết định display_height_px riêng Word/PDF.
+   - CSS không ép tất cả formula về cùng một chiều cao.
+   - Chữ đề luôn Times New Roman 13.5pt.
+   ========================================================== */
+.shuffle-question,
+.shuffle-question .stem,
+.shuffle-question .blocks,
+.shuffle-question .preview-option,
+.shuffle-question .textblock{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+    line-height:1.55;
+}
+.shuffle-question .formula.v512-formula{
+    min-height:0 !important;
+    max-height:none !important;
+    width:auto !important;
+    max-width:100% !important;
+    object-fit:contain;
+    vertical-align:-0.25em;
+    margin:0 2px;
+}
+.shuffle-question .latex-inline,
+.shuffle-question .latex-display{
+    font-size:1em;
+}
+
+/* Xem tất cả mã đề */
+.all-version{padding:4px 0 18px}
+.exam-code-banner{
+    margin:8px 0 12px;
+    padding:8px 12px;
+    text-align:right;
+    font-weight:900;
+    border-radius:8px;
+    background:#edf5ff;
+}
+.exam-web-header{
+    display:grid;
+    grid-template-columns:1fr 1.65fr;
+    border:1px solid #26384d;
+    margin-bottom:14px;
+}
+.exam-web-header>div{padding:9px 12px}
+.exam-web-header>div+div{border-left:1px solid #26384d}
+.version-separator{
+    height:2px;
+    margin:28px 0;
+    background:linear-gradient(90deg,transparent,#9eb8d8,transparent);
+}
+.exam-meta-form textarea{font:inherit}
+
+@media(max-width:760px){
+    .active-user-bar{
+        position:relative;
+        left:0;
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .site-content{padding-top:0}
+    .topbar-left,.topbar-right{justify-content:center;flex-wrap:wrap}
+    .live-clock{font-size:.82rem}
+    .exam-web-header{grid-template-columns:1fr}
+    .exam-web-header>div+div{border-left:0;border-top:1px solid #26384d}
+}
+
+/* ==========================================================
+   V5.20.0 — TOPBAR ĐỘC LẬP HOÀN TOÀN VỚI MENU DỌC
+   ========================================================== */
+:root{
+    --global-topbar-h:64px;
+}
+
+.global-topbar{
+    position:fixed;
+    z-index:3000;
+    top:0;
+    left:0;
+    right:0;
+    height:var(--global-topbar-h);
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:minmax(230px,1fr) auto minmax(360px,1fr);
+    align-items:center;
+    gap:18px;
+    padding:0 18px;
+    background:
+        radial-gradient(circle at 15% -50%,rgba(90,151,255,.24),transparent 36%),
+        linear-gradient(90deg,#ffffff 0%,#f5f9ff 48%,#ffffff 100%);
+    border-bottom:1px solid #cfdced;
+    box-shadow:0 5px 22px rgba(23,58,104,.09);
+    backdrop-filter:blur(14px);
+}
+
+.global-brand{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:#173a69;
+    text-decoration:none;
+    font-weight:900;
+    letter-spacing:.01em;
+}
+.global-brand i{font-size:1.35rem;color:#2d72c7}
+
+.global-topbar-center{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.global-topbar-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:9px;
+}
+
+.presence-chip,.global-clock{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    min-height:36px;
+    padding:0 10px;
+    border:1px solid #d8e4f2;
+    border-radius:999px;
+    background:rgba(255,255,255,.86);
+    color:#36506f;
+    font-size:.86rem;
+}
+
+.presence-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#20a966;
+    box-shadow:0 0 0 4px rgba(32,169,102,.13);
+    animation:presencePulse 2.2s ease-in-out infinite;
+}
+@keyframes presencePulse{
+    0%,100%{box-shadow:0 0 0 3px rgba(32,169,102,.10)}
+    50%{box-shadow:0 0 0 7px rgba(32,169,102,.02)}
+}
+
+.active-profile{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+    padding:5px 10px;
+    border-radius:12px;
+    background:#eef5ff;
+}
+.active-profile>i{font-size:1.45rem;color:#2d72c7}
+.active-profile div{display:flex;flex-direction:column;line-height:1.15}
+.active-profile strong{
+    max-width:190px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:.91rem;
+}
+.active-profile small{color:#60728a;font-size:.72rem;margin-top:3px}
+
+.topbar-round-btn{
+    width:38px;
+    height:38px;
+    min-height:38px;
+    border:1px solid #d7e2ef;
+    border-radius:11px;
+    background:#fff;
+    color:#315a8f;
+    cursor:pointer;
+    transition:transform .15s ease,box-shadow .15s ease;
+}
+.topbar-round-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 5px 14px rgba(34,73,122,.12);
+}
+
+.topbar-exit,.topbar-login-short{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 12px;
+    border-radius:11px;
+    text-decoration:none;
+    font-weight:800;
+}
+.topbar-exit{
+    color:#a43128;
+    background:#fff2f1;
+    border:1px solid #efccc7;
+}
+.topbar-login-short{
+    color:#245f9e;
+    background:#edf5ff;
+    border:1px solid #cedff4;
+}
+
+/* Menu trái bắt đầu DƯỚI topbar, nên hai vùng hoàn toàn tách biệt. */
+.left-sidebar{
+    top:var(--global-topbar-h) !important;
+    bottom:0 !important;
+    height:calc(100vh - var(--global-topbar-h)) !important;
+}
+
+/* Nội dung chính cũng bắt đầu dưới topbar. */
+.site-content{
+    padding-top:var(--global-topbar-h) !important;
+}
+
+/* Header cũ được giữ trong code để không phá route/template V5.12.6,
+   nhưng không hiển thị nữa để tránh trùng topbar. */
+.top-header{
+    display:none !important;
+}
+
+.site-footer{
+    margin-left:var(--side-width);
+}
+
+/* ==========================================================
+   V5.20.0 — MathType / công thức / hình trong vùng đề
+   CSS không ép lại height do app.py/parser V5.12.x quyết định.
+   ========================================================== */
+.question-card .formula,
+.shuffle-question .formula,
+.preview-option .formula,
+.stem .formula,
+.blocks .formula{
+    min-height:0 !important;
+    max-height:none !important;
+    width:auto !important;
+    max-width:100% !important;
+    object-fit:contain;
+    vertical-align:-0.25em;
+}
+
+.question-card,
+.shuffle-question,
+.question-card .textblock,
+.shuffle-question .textblock,
+.preview-option,
+.stem,
+.blocks{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+    line-height:1.55;
+}
+
+/* Bản xem tất cả mã đề */
+.shuffle-preview-toolbar{
+    align-items:flex-start;
+}
+.preserve-note{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#36536f;
+}
+.preserve-note i{color:#23835a}
+.all-exams-preview-shell{
+    width:100%;
+    min-height:78vh;
+    border:1px solid #ced9e7;
+    border-radius:14px;
+    overflow:hidden;
+    background:#e9eef5;
+    box-shadow:0 10px 30px rgba(22,54,93,.08);
+}
+.all-exams-preview-frame{
+    display:block;
+    width:100%;
+    height:82vh;
+    min-height:700px;
+    border:0;
+    background:#fff;
+}
+.version-code-strip{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    padding:12px 2px;
+}
+.version-code-chip{
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid #d2deec;
+    background:#f5f9ff;
+    color:#315d91;
+    font-weight:800;
+    font-size:.83rem;
+}
+
+/* Dark topbar */
+html.app-dark .global-topbar{
+    background:linear-gradient(90deg,#202a36,#1d2733);
+    border-bottom-color:#3a4959;
+}
+html.app-dark .global-brand{color:#e7f0fa}
+html.app-dark .presence-chip,
+html.app-dark .global-clock,
+html.app-dark .topbar-round-btn{
+    background:#263341;
+    border-color:#3b4c5e;
+    color:#e5edf6;
+}
+html.app-dark .active-profile{
+    background:#253443;
+    color:#e7eef7;
+}
+html.app-dark .active-profile small{color:#aab9ca}
+
+@media(max-width:900px){
+    .global-topbar{
+        grid-template-columns:1fr auto;
+        height:auto;
+        min-height:64px;
+        padding:8px 12px;
+    }
+    .global-topbar-center{display:none}
+    .global-brand span{display:none}
+    .active-profile strong{max-width:120px}
+}
+
+@media(max-width:700px){
+    .global-topbar{
+        position:relative;
+        grid-template-columns:1fr;
+        gap:8px;
+    }
+    .global-topbar-actions{justify-content:center;flex-wrap:wrap}
+    .global-brand{justify-content:center}
+    .left-sidebar{
+        top:0 !important;
+        height:auto !important;
+    }
+    .site-content{padding-top:0 !important}
+    .site-footer{margin-left:0}
+    .all-exams-preview-frame{
+        min-height:520px;
+        height:70vh;
+    }
+}
+
+/* V5.20.2 — ổn định bản xem sau khi đảo */
+.all-version{
+    break-inside:auto;
+}
+.shuffle-question{
+    break-inside:avoid;
+    page-break-inside:avoid;
+}
+.shuffle-question .figure-wrap{
+    display:block;
+    width:100%;
+    clear:both;
+    margin:8px 0;
+    overflow:visible;
+}
+.shuffle-question .figure{
+    display:block;
+    max-width:100%;
+    height:auto;
+}
+.shuffle-question .stem,
+.shuffle-question .blocks,
+.shuffle-question .preview-option{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+}
+
+
+/* ==========================================================
+   V5.20.8 — ĐỒNG BỘ CHỮ VÀ CÔNG THỨC TRÊN WEB
+   ----------------------------------------------------------
+   1) Văn bản câu hỏi: Times New Roman 13.5pt.
+   2) MathJax: 105% so với chữ xung quanh theo yêu cầu.
+   3) Công thức ảnh Word/PDF: giữ display_height_px do parser quyết định;
+      CSS không ép một chiều cao chung, tránh làm phân số/căn bị méo.
+   ========================================================== */
+
+.question-card,
+.shuffle-question,
+.bank-question-card,
+.ai-question-card,
+.stem,
+.blocks,
+.preview-option,
+.answer,
+.textblock{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+    line-height:1.55;
+}
+
+/* MathJax v3 SVG container */
+mjx-container{
+    font-size:105% !important;
+    line-height:1 !important;
+}
+
+/* Công thức inline nằm đúng baseline của chữ */
+mjx-container[jax="SVG"]:not([display="true"]){
+    display:inline-block !important;
+    margin:0 .06em !important;
+    vertical-align:-0.08em !important;
+}
+
+/* Công thức block không bị tràn trên điện thoại */
+mjx-container[display="true"]{
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:.08em 0;
+}
+
+/* Nếu parser Word/PDF còn trả công thức dưới dạng image:
+   giữ đúng kích thước riêng từng công thức, không ép 18px/22px chung. */
+.formula,
+.formula.v512-formula,
+.stem .formula,
+.blocks .formula{
+    width:auto !important;
+    max-width:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+    object-fit:contain;
+    vertical-align:-0.28em;
+    margin:0 2px;
+}
+
+/* Figure là hình vẽ của câu: luôn ở hàng riêng, giữ tỷ lệ gốc. */
+.figure-wrap{
+    display:block;
+    width:100%;
+    clear:both;
+    text-align:center;
+    margin:12px 0;
+}
+.figure{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:100% !important;
+    margin:0 auto;
+    object-fit:contain;
+}
+
+
+/* ==========================================================
+   V5.20.9 — QUY TRÌNH NGÂN HÀNG ĐỀ 4 BƯỚC
+   ========================================================== */
+.bank-workflow-card{
+    margin-bottom:16px;
+}
+
+.bank-workflow{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+}
+
+.workflow-step{
+    width:100%;
+    min-height:78px;
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    border:1px solid #d5dfec;
+    border-radius:12px;
+    background:#fff;
+    color:#263d59;
+    text-align:left;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+button.workflow-step:hover:not(:disabled){
+    transform:translateY(-1px);
+    box-shadow:0 7px 18px rgba(32,74,122,.10);
+    border-color:#79a7de;
+}
+
+.workflow-step .step-number{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#eaf3ff;
+    color:#2868ae;
+    font-weight:900;
+}
+
+.workflow-step span:last-child{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.workflow-step small{
+    color:#718197;
+    line-height:1.25;
+}
+
+.workflow-step.active{
+    border-color:#4f8fd8;
+    background:#f3f8ff;
+}
+
+.workflow-step.done{
+    border-color:#a9dac1;
+    background:#f2fbf6;
+}
+
+.workflow-step.done .step-number{
+    background:#dff4e8;
+    color:#238452;
+}
+
+.workflow-step.disabled,
+.workflow-step:disabled{
+    opacity:.52;
+    cursor:not-allowed;
+    background:#f4f5f7;
+}
+
+.workflow-publish-form{
+    margin:0;
+}
+
+.workflow-step.publish-step{
+    border-color:#8fd0ad;
+    background:#effaf4;
+}
+
+.workflow-step.publish-step .step-number{
+    background:#dff4e8;
+    color:#21804f;
+}
+
+@media(max-width:950px){
+    .bank-workflow{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:560px){
+    .bank-workflow{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* ==========================================================
+   V5.21.0 — WEB MATH / WORD DISPLAY
+   ========================================================== */
+
+/* Văn bản câu hỏi online */
+.question-card,
+.shuffle-question,
+.bank-question-card,
+.ai-question-card,
+.stem,
+.blocks,
+.preview-option,
+.answer,
+.textblock{
+    font-family:"Times New Roman",Times,serif;
+    font-size:13.5pt;
+    line-height:1.55;
+}
+
+/* MathJax CommonHTML:
+   105% là tinh chỉnh hiển thị trên web, KHÔNG sửa dữ liệu nguồn. */
+mjx-container{
+    font-size:105% !important;
+}
+
+/* Inline MathJax đi cùng dòng chữ */
+mjx-container:not([display="true"]){
+    display:inline-block !important;
+    vertical-align:-0.08em !important;
+    margin:0 .04em !important;
+}
+
+/* Công thức ảnh từ Word/PDF:
+   KHÔNG ép một chiều cao chung.
+   style inline display_height_px từ parser được giữ nguyên. */
+.formula,
+.formula.v512-formula,
+.stem .formula,
+.blocks .formula{
+    width:auto !important;
+    max-width:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+    object-fit:contain;
+    vertical-align:-0.25em;
+}
+
+/* Hình vẽ câu: giữ tỷ lệ, tách hàng riêng */
+.figure-wrap{
+    display:block;
+    clear:both;
+    width:100%;
+    margin:10px 0;
+}
+.figure{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:100% !important;
+    object-fit:contain;
+}
+
+/* Mammoth Word preview */
+.exam-word-preview{
+    max-width:920px;
+    margin:0 auto;
+    padding:28px 34px;
+    background:#fff;
+    border:1px solid #dce4ee;
+    border-radius:10px;
+    box-shadow:0 6px 22px rgba(35,65,100,.08);
+    font-family:"Times New Roman",Times,serif;
+    color:#111;
+}
+.exam-word-preview p{
+    margin:.25em 0;
+}
+.exam-word-preview img{
+    max-width:100%;
+    height:auto;
+}
+.exam-word-preview table{
+    border-collapse:collapse;
+    max-width:100%;
+}
+.exam-word-preview td,
+.exam-word-preview th{
+    border:1px solid #777;
+    padding:4px 7px;
+}
+.mammoth-note{
+    line-height:1.55;
+}
+.warning-box{
+    background:#fff8df;
+    border-color:#ead58c;
+}
+
+
+/* ==========================================================
+   V5.21.1 — MENU CHỨC NĂNG GIÁO VIÊN/HỌC SINH DẠNG BIỂU TƯỢNG
+   Tham khảo bố cục ảnh người dùng: icon trên, chữ ngắn dưới,
+   khung nhỏ gọn, không dùng card lớn nhiều mô tả.
+   ========================================================== */
+
+.portal-icon-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(135px,170px));
+    gap:14px;
+    justify-content:start;
+    margin-top:16px;
+}
+
+.portal-icon-card{
+    min-height:118px;
+    padding:16px 12px 13px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    text-align:center;
+    text-decoration:none;
+    color:#1d2c42;
+    background:rgba(255,255,255,.94);
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    box-shadow:0 5px 16px rgba(31,63,101,.06);
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease,
+        border-color .16s ease;
+}
+
+.portal-icon-card:hover{
+    transform:translateY(-3px);
+    border-color:#b8cce6;
+    box-shadow:0 9px 22px rgba(31,63,101,.11);
+}
+
+.portal-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:#f2f6fb;
+    border:1px solid #e1e8f1;
+    color:#2e62aa;
+}
+
+.portal-icon i{
+    font-size:1.55rem;
+    line-height:1;
+}
+
+.portal-icon-label{
+    font-size:.98rem;
+    line-height:1.15;
+    font-weight:700;
+}
+
+.portal-icon-card small{
+    margin-top:-4px;
+    color:#718096;
+    font-size:.72rem;
+}
+
+.student-portal-grid{
+    max-width:370px;
+}
+
+/* Workflow buttons are forms: ensure form itself fills grid cell. */
+.bank-workflow > form.workflow-publish-form{
+    width:100%;
+    margin:0;
+}
+
+/* Step 4 truly disabled until Step 3 succeeds. */
+.workflow-step.disabled:disabled{
+    opacity:.48;
+    pointer-events:none;
+}
+
+/* Slightly smaller workflow cards for a cleaner page. */
+.bank-workflow .workflow-step{
+    min-height:72px;
+}
+
+@media(max-width:620px){
+    .portal-icon-grid{
+        grid-template-columns:repeat(2,minmax(120px,1fr));
+        gap:10px;
+    }
+
+    .portal-icon-card{
+        min-height:108px;
+    }
+}
+
+
+/* V5.21.2 — Bước 3/4 phải luôn nhìn thấy là nút có thể bấm */
+.workflow-step.waiting{
+    opacity:.78;
+    border-style:dashed;
+    cursor:pointer;
+}
+
+.workflow-step.waiting:hover{
+    opacity:1;
+    border-color:#79a7de;
+    box-shadow:0 7px 18px rgba(32,74,122,.10);
+}
+
+#bankWorkflow{
+    scroll-margin-top:85px;
+}
+
+
+/* ==========================================================
+   V5.21.3 — LOGO MỚI DO NGƯỜI DÙNG CUNG CẤP
+   ========================================================== */
+.sidebar-logo-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:12px 10px 10px;
+}
+
+.sidebar-logo-wrap a{
+    display:block;
+    line-height:0;
+}
+
+.sidebar-logo-img{
+    display:block;
+    width:118px;
+    height:118px;
+    object-fit:cover;
+    object-position:center;
+    border-radius:50%;
+    border:2px solid #2f92e8;
+    background:#fff;
+    box-shadow:0 5px 14px rgba(34,80,125,.12);
+}
+
+@media(max-width:760px){
+    .sidebar-logo-img{
+        width:94px;
+        height:94px;
+    }
+}
+
+
+/* ==========================================================
+   V5.21.4 — BƯỚC 3/4 DÙNG LINK THẬT, KHÔNG PHỤ THUỘC FORM
+   ========================================================== */
+a.workflow-step{
+    text-decoration:none;
+}
+
+.bank-status-line{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:0 0 12px;
+}
+
+.bank-status-line > span{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 10px;
+    border-radius:999px;
+    font-size:.84rem;
+    font-weight:700;
+}
+
+.status-ok{
+    color:#216943;
+    background:#eaf8f0;
+    border:1px solid #bde3ce;
+}
+
+.status-wait{
+    color:#725c24;
+    background:#fff8e4;
+    border:1px solid #ead99e;
+}
+
+
+/* ==========================================================
+   V5.21.5 — QUY TRÌNH NGÂN HÀNG ĐỀ RIÊNG
+   ========================================================== */
+.bank-flow-main{
+    margin-bottom:16px;
+}
+
+.bank-flow-status{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:9px;
+    margin:12px 0 16px;
+}
+
+.bank-flow-status-item{
+    min-height:54px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 10px;
+    box-sizing:border-box;
+    border-radius:10px;
+    font-weight:700;
+    font-size:.88rem;
+}
+
+.bank-flow-status-item.done{
+    color:#216843;
+    background:#edf9f2;
+    border:1px solid #bfe3ce;
+}
+
+.bank-flow-status-item.wait{
+    color:#705d2b;
+    background:#fff9e9;
+    border:1px solid #eadca8;
+}
+
+.bank-flow-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.bank-flow-actions form{
+    margin:0;
+}
+
+.bank-step-btn{
+    min-height:44px;
+    padding:9px 16px;
+    font-weight:800;
+}
+
+.bank-check-btn{
+    background:#eaf3ff;
+    border:1px solid #bcd4ef;
+    color:#245e9d;
+}
+
+.bank-flow-hint{
+    margin:14px 0 0;
+    padding:10px 12px;
+    border-radius:9px;
+    background:#fff8e5;
+    border:1px solid #eadba8;
+}
+
+.bank-flow-hint.success-hint{
+    background:#edf9f2;
+    border-color:#bfe3ce;
+}
+
+.bank-preview-title{
+    margin-top:18px;
+}
+
+.bank-review-question{
+    break-inside:avoid;
+}
+
+@media(max-width:800px){
+    .bank-flow-status{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:520px){
+    .bank-flow-status{
+        grid-template-columns:1fr;
+    }
+
+    .bank-flow-actions{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .bank-flow-actions form,
+    .bank-step-btn{
+        width:100%;
+    }
+}
+
+/* Logo V5.21.0: giữ class/sidebar sizing gốc */
+.sidebar-logo{
+    width:150px;
+    max-width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:50%;
+    border:2px solid #1686d9;
+    background:#fff;
+}
+
+
+/* ==========================================================
+   V5.21.6 — QUY TRÌNH NGÂN HÀNG ĐỀ 3 BƯỚC
+   ========================================================== */
+.bank-3step-card{
+    margin-bottom:16px;
+}
+
+.bank-3steps{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+    margin-top:12px;
+}
+
+.bank-3step{
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 12px;
+    box-sizing:border-box;
+    border-radius:11px;
+    border:1px solid #d7e1ed;
+    background:#fff;
+}
+
+.bank-3step.done{
+    background:#eef9f3;
+    border-color:#bfe2cf;
+}
+
+.bank-3step.active{
+    background:#eef6ff;
+    border-color:#9fc3ea;
+}
+
+.bank-3step.wait{
+    background:#fafbfc;
+    border-color:#e0e5eb;
+}
+
+.bank-step-num{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#e7f1ff;
+    color:#2867aa;
+    font-weight:900;
+}
+
+.bank-3step.done .bank-step-num{
+    background:#dcf2e6;
+    color:#247a50;
+}
+
+.bank-3step > div{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.bank-3step small{
+    color:#718096;
+    line-height:1.25;
+}
+
+.bank-3step-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:16px;
+}
+
+.bank-3step-actions form{
+    margin:0;
+}
+
+.published-message{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 13px;
+    border-radius:10px;
+    background:#eef9f3;
+    color:#236c48;
+    border:1px solid #bfe2cf;
+    font-weight:800;
+}
+
+@media(max-width:720px){
+    .bank-3steps{
+        grid-template-columns:1fr;
+    }
+
+    .bank-3step-actions{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .bank-3step-actions form,
+    .bank-3step-actions .btn{
+        width:100%;
+    }
+}
+
+
+/* V5.21.7 — Ngân hàng đề 3 bước */
+.bank-select-heading{margin:18px 0 10px;}
+
+.bank-bottom-create{
+    position:sticky;
+    bottom:12px;
+    z-index:20;
+    display:flex;
+    justify-content:flex-end;
+    padding:12px;
+    margin-top:14px;
+    border-radius:12px;
+    background:rgba(255,255,255,.95);
+    border:1px solid #dce5ef;
+    box-shadow:0 7px 20px rgba(28,61,98,.10);
+}
+
+.bank-preview-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:16px;
+}
+.bank-preview-actions form{margin:0;}
+
+.btn-danger{
+    background:#fff1ef;
+    border:1px solid #efc7c1;
+    color:#a53229;
+}
+.btn-danger:hover{background:#ffe8e5;}
+
+@media(max-width:620px){
+    .bank-preview-actions{
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .bank-preview-actions form,
+    .bank-preview-actions .btn,
+    .bank-bottom-create .btn{
+        width:100%;
+    }
+}
+
+
+/* V5.21.8 — ghi chú điểm trong Ngân hàng đề */
+.bank-point-note{
+    grid-column:1 / -1;
+    padding:9px 11px;
+    border-radius:9px;
+    background:#eef6ff;
+    border:1px solid #c9ddf3;
+    color:#365a80;
+    font-size:.88rem;
+    line-height:1.45;
+}
+
+/* V5.22.0 — NỀN GIỚI THIỆU TRANG CHỦ */
+.home-hero-background{
+ position:relative;overflow:hidden;min-height:320px;
+ display:flex;flex-direction:column;justify-content:center;
+ padding:44px 48px;color:#fff;
+ background:
+  linear-gradient(90deg,rgba(3,18,43,.91),rgba(4,39,78,.72) 52%,rgba(5,72,101,.30)),
+  url("/static/home_education_tech_bg.svg") center/cover no-repeat;
+ border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 18px 45px rgba(4,35,69,.18);
+}
+.home-hero-background>*{position:relative;z-index:1}
+.home-hero-background h1{color:#fff!important;font-size:clamp(2rem,4vw,3.7rem);text-shadow:0 3px 18px rgba(0,0,0,.25)}
+.home-hero-background .eyebrow{color:#bcecff;letter-spacing:.14em}
+.home-hero-background .admin-intro-text{max-width:820px;color:#eef9ff;font-size:1.06rem;line-height:1.75}
+
+/* V5.22.0 — ADMIN RIÊNG */
+.admin-body{margin:0;min-height:100vh;background:#f3f6fa;color:#172235}
+.admin-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:linear-gradient(180deg,#071b35,#0a3154);color:#fff;display:flex;flex-direction:column;z-index:100;box-shadow:8px 0 28px rgba(6,25,48,.12)}
+.admin-brand{display:flex;align-items:center;gap:12px;padding:22px 18px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+.admin-brand img{width:52px;height:52px;object-fit:cover;border-radius:14px;background:#fff}
+.admin-brand strong,.admin-brand small{display:block}.admin-brand small{color:#a9c7df;margin-top:3px}
+.admin-nav{padding:18px 12px;display:grid;gap:6px}
+.admin-nav a,.admin-sidebar-bottom a{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;color:#d9e9f6;text-decoration:none}
+.admin-nav a:hover,.admin-sidebar-bottom a:hover{background:rgba(255,255,255,.1);color:#fff}
+.admin-nav i,.admin-sidebar-bottom i{font-size:1.1rem;width:22px;text-align:center}
+.admin-sidebar-bottom{margin-top:auto;padding:14px 12px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.admin-shell{margin-left:248px;min-height:100vh}
+.admin-topbar{min-height:82px;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border-bottom:1px solid #e4eaf1;position:sticky;top:0;z-index:50}
+.admin-topbar h1{font-size:1.35rem;margin:2px 0 0}
+.admin-kicker{color:#2278b8;font-size:.72rem;font-weight:800;letter-spacing:.14em}
+.admin-user-chip{display:flex;align-items:center;gap:10px;background:#f3f7fb;border:1px solid #dde7f0;padding:8px 12px;border-radius:12px}
+.admin-user-chip i{font-size:1.45rem;color:#1b78b5}.admin-user-chip strong,.admin-user-chip small{display:block}.admin-user-chip small{font-size:.76rem;color:#718095}
+.admin-main{max-width:1320px;margin:0 auto;padding:26px}
+.admin-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.admin-stat{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:18px;display:flex;align-items:center;gap:15px;box-shadow:0 7px 22px rgba(34,57,83,.055)}
+.admin-stat i{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#eaf5fd;color:#1474b5;font-size:1.35rem}
+.admin-stat strong{display:block;font-size:1.55rem}.admin-stat span{color:#738095;font-size:.85rem}
+.admin-anchor{height:1px;scroll-margin-top:100px}
+.admin-login-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 80% 15%,rgba(44,163,220,.28),transparent 32%),linear-gradient(135deg,#06172f,#0a4169)}
+.admin-login-card{width:min(430px,100%);background:#fff;border-radius:22px;padding:32px;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.admin-login-logo img{width:72px;height:72px;object-fit:cover;border-radius:18px}
+.admin-login-card h1{margin:7px 0 8px}.admin-login-card p{color:#68778a;line-height:1.6}
+.admin-login-form{display:grid;gap:14px;margin-top:20px}.admin-login-form label{display:grid;gap:6px;font-weight:700}
+.admin-login-form input{padding:11px 12px;border:1px solid #ccd8e4;border-radius:10px;font:inherit}
+.admin-back-site{display:inline-flex;gap:7px;align-items:center;margin-top:18px;color:#236fa6;text-decoration:none}
+@media(max-width:820px){
+ .home-hero-background{min-height:280px;padding:32px 24px}
+ .admin-sidebar{position:relative;width:auto}.admin-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-sidebar-bottom{margin-top:0}.admin-shell{margin-left:0}
+ .admin-topbar{position:relative;padding:14px 18px}.admin-main{padding:18px}
+ .admin-overview-grid{grid-template-columns:1fr}
+}

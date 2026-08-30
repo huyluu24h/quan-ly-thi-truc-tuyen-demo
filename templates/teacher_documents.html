@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Tài liệu giáo viên{% endblock %}
+{% block content %}
+<div class="top">
+    <div>
+        <h2>Tài liệu giáo viên</h2>
+        <p class="muted">Tải tài liệu để học sinh xem và tải về.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Upload tài liệu</h3>
+    <form method="post" enctype="multipart/form-data" class="registration-form">
+        <div>
+            <label>Tiêu đề</label>
+            <input name="title">
+        </div>
+        <div>
+            <label>File tài liệu</label>
+            <input type="file" name="document" required>
+        </div>
+        <div class="form-full">
+            <label>Mô tả</label>
+            <textarea name="description" rows="3"></textarea>
+        </div>
+        <div class="form-full">
+            <button class="btn" type="submit">Tải tài liệu lên</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Danh sách tài liệu</h3>
+    {% if documents %}
+    <div class="table-wrap">
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>Tiêu đề</th><th>File</th><th>Ngày tải</th><th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for d in documents %}
+                <tr>
+                    <td>
+                        <strong>{{ d.title }}</strong>
+                        {% if d.description %}<br><span class="muted">{{ d.description }}</span>{% endif %}
+                    </td>
+                    <td>{{ d.original_name }}</td>
+                    <td>{{ d.created_at }}</td>
+                    <td>
+                        <a class="btn secondary" target="_blank"
+                           href="{{ url_for('view_document',doc_id=d.id) }}">Xem</a>
+                        <a class="btn"
+                           href="{{ url_for('download_document',doc_id=d.id) }}">Tải</a>
+                        <form method="post"
+                              action="{{ url_for('teacher_delete_document',doc_id=d.id) }}"
+                              style="display:inline"
+                              onsubmit="return confirm('Xóa tài liệu này?');">
+                            <button class="btn btn-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">Chưa có tài liệu.</div>
+    {% endif %}
+</div>
+{% endblock %}

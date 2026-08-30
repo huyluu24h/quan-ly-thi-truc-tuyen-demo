@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Giáo viên{% endblock %}
+{% block content %}
+
+<div class="top">
+    <div>
+        <h2>Bảng điều khiển giáo viên</h2>
+        <p class="muted">
+            Upload đề → hệ thống tự phân tích → giáo viên kiểm tra → Xuất bản.
+        </p>
+    </div>
+    <a class="btn" href="{{ url_for('upload_exam') }}">+ Tải đề</a>
+</div>
+
+<div class="card">
+    <h3>Danh sách học sinh</h3>
+    <form method="post"
+          action="{{ url_for('roster_upload') }}"
+          enctype="multipart/form-data">
+        <input type="file" name="roster" accept=".xls,.xlsx" required>
+        <button class="btn">Cập nhật danh sách Excel</button>
+
+        {% if roster_exists %}
+        <a class="btn secondary"
+           href="{{ url_for('roster_download') }}">
+            Tải Excel đã cập nhật
+        </a>
+        {% endif %}
+    </form>
+    <p class="muted">
+        Mã học sinh được dùng làm tài khoản và mật khẩu mặc định.
+    </p>
+</div>
+
+<div class="grid">
+{% for e in exams %}
+    <div class="card">
+        <h3>{{ e.title }}</h3>
+
+        <p>{{ e.question_count }} câu · 4 phần · 10 điểm</p>
+
+        <p>
+            Điểm:
+            I {{ e.part1_points }} ·
+            II {{ e.part2_points }}
+            (PA {{ e.part2_scoring_mode or 1 }} — chấm từng câu) ·
+            III {{ e.part3_points }} ·
+            IV {{ e.part4_points }}
+        </p>
+
+        <p>
+            {% if e.published %}
+                <span class="status-published">Đã xuất bản</span>
+            {% else %}
+                <span class="status-draft">Bản nháp</span>
+            {% endif %}
+        </p>
+
+        <a class="btn secondary"
+           href="{{ url_for('edit_exam', exam_id=e.id) }}">
+            Xem đề
+        </a>
+
+        {% if e.published %}
+        <a class="btn secondary"
+           href="{{ url_for('grade_exam', exam_id=e.id) }}">
+            Chấm Phần IV
+        </a>
+
+        <a class="btn secondary"
+           href="{{ url_for('exam_results', exam_id=e.id) }}">
+            Xem kết quả & Excel
+        </a>
+        {% endif %}
+
+        {% if not e.published %}
+        <form method="post"
+              action="{{ url_for('publish_exam', exam_id=e.id) }}"
+              style="display:inline">
+            <button class="btn success">Xuất bản</button>
+        </form>
+        {% endif %}
+
+        <!-- =================================================
+             V5.12.5 — XÓA ĐỀ: CHỈ CÓ Ở GIAO DIỆN GIÁO VIÊN
+             ================================================= -->
+        <form method="post"
+              action="{{ url_for('delete_exam', exam_id=e.id) }}"
+              style="display:inline"
+              onsubmit="return confirm(
+                  'Bạn có chắc muốn xóa đề này? ' +
+                  'Sau khi xóa, học sinh sẽ không còn nhìn thấy hoặc làm đề này.'
+              );">
+            <button type="submit" class="btn btn-danger">
+                Xóa đề
+            </button>
+        </form>
+    </div>
+{% else %}
+    <div class="empty">Chưa có đề.</div>
+{% endfor %}
+</div>
+
+{% endblock %}

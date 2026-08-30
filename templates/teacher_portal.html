@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Giáo viên{% endblock %}
+{% block content %}
+
+<div class="portal-hero">
+    <span class="eyebrow">KHU VỰC GIÁO VIÊN</span>
+    <h1>Giáo viên</h1>
+    <p>
+        Quản lý đề kiểm tra, tài liệu, tạo đề mới và xây dựng ngân hàng đề.
+    </p>
+</div>
+
+{% if session.get('role')=='teacher' and not session.get('is_admin') %}
+<div class="portal-grid portal-icon-grid">
+
+    <a class="portal-icon-card"
+       href="{{ url_for('teacher_dashboard') }}">
+        <span class="portal-icon">
+            <i class="bi bi-file-earmark-arrow-up"></i>
+        </span>
+        <span class="portal-icon-label">Upload đề</span>
+        <small>Word / PDF</small>
+    </a>
+
+    <a class="portal-icon-card"
+       href="{{ url_for('teacher_documents') }}">
+        <span class="portal-icon">
+            <i class="bi bi-folder2-open"></i>
+        </span>
+        <span class="portal-icon-label">Tài liệu</span>
+    </a>
+
+    <a class="portal-icon-card"
+       href="{{ url_for('create_exam_hub') }}">
+        <span class="portal-icon">
+            <i class="bi bi-pencil-square"></i>
+        </span>
+        <span class="portal-icon-label">Tạo đề</span>
+    </a>
+
+    <a class="portal-icon-card"
+       href="{{ url_for('question_bank') }}">
+        <span class="portal-icon">
+            <i class="bi bi-bank"></i>
+        </span>
+        <span class="portal-icon-label">Ngân hàng</span>
+    </a>
+
+    <a class="portal-icon-card"
+       href="{{ url_for('shuffle_exam_manager') }}">
+        <span class="portal-icon">
+            <i class="bi bi-shuffle"></i>
+        </span>
+        <span class="portal-icon-label">Đảo đề</span>
+    </a>
+
+</div>
+
+{% else %}
+<div class="auth-choice-grid">
+    <article class="portal-box">
+        <h3>Đăng ký Giáo viên</h3>
+        <p>
+            Tạo yêu cầu tài khoản mới. Tài khoản chỉ sử dụng được sau khi
+            Admin đồng ý.
+        </p>
+        <a class="btn" href="{{ url_for('register_account',role='teacher') }}">
+            Đăng ký tài khoản
+        </a>
+    </article>
+
+    <article class="portal-box">
+        <h3>Đăng nhập Giáo viên</h3>
+        <p>Đăng nhập để sử dụng các chức năng dành cho giáo viên.</p>
+        <a class="btn secondary" href="{{ url_for('login',role='teacher') }}">
+            Đăng nhập
+        </a>
+    </article>
+</div>
+{% endif %}
+
+{% endblock %}

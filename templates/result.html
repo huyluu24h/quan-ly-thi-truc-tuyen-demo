@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Kết quả{% endblock %}{% block content %}<div class="card center"><h2>Đã nộp bài</h2><div class="score">{{se.score}}</div><p>Điểm tự động hiện tại (Phần I–III). Phần IV cần giáo viên chấm.</p><a class="btn" href="{{url_for('student_dashboard')}}">Về danh sách bài</a></div>{% endblock %}

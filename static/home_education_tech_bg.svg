@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#061733"/><stop offset=".5" stop-color="#0b4e91"/><stop offset="1" stop-color="#0c9ab7"/>
+ </linearGradient>
+ <radialGradient id="r"><stop offset="0" stop-color="#79e3ff" stop-opacity=".34"/><stop offset="1" stop-color="#79e3ff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern>
+</defs>
+<rect width="1600" height="760" fill="url(#g)"/><rect width="1600" height="760" fill="url(#grid)"/>
+<circle cx="1330" cy="150" r="430" fill="url(#r)"/><circle cx="210" cy="690" r="360" fill="url(#r)"/>
+<g fill="none" stroke="#c8f0ff" stroke-opacity=".18" stroke-width="2">
+ <path d="M870 95C1090 60 1090 260 1290 250S1450 430 1600 430"/>
+ <path d="M820 620C1010 500 1110 650 1260 540S1430 500 1600 580"/>
+</g>
+<g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5">
+ <path d="M1190 115h230v150h-230z"/><path d="M1220 225l48-58 42 38 55-72"/>
+ <path d="M1000 390l70-38 70 38-70 38z"/><path d="M1018 400v62c35 25 70 25 105 0v-62"/>
+</g>
+<g font-family="Georgia,serif" fill="#fff" fill-opacity=".20">
+ <text x="1260" y="350" font-size="68">∫</text><text x="1360" y="365" font-size="54">π</text>
+ <text x="1170" y="505" font-size="48">x²</text><text x="1450" y="520" font-size="58">Σ</text><text x="930" y="235" font-size="42">f(x)</text>
+</g>
+<path d="M0 610C260 520 420 710 700 585S1120 520 1600 680V760H0Z" fill="#fff" fill-opacity=".055"/>
+</svg>

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Học sinh{% endblock %}
+{% block content %}
+
+<div class="portal-hero">
+    <span class="eyebrow">KHU VỰC HỌC SINH</span>
+    <h1>Học sinh</h1>
+    <p>Làm bài kiểm tra đã được giáo viên xuất bản và xem tài liệu học tập.</p>
+</div>
+
+{% if session.get('role')=='student' and not session.get('is_admin') %}
+<div class="portal-grid portal-icon-grid student-portal-grid">
+
+    <a class="portal-icon-card"
+       href="{{ url_for('student_dashboard') }}">
+        <span class="portal-icon">
+            <i class="bi bi-clipboard2-check"></i>
+        </span>
+        <span class="portal-icon-label">Làm bài</span>
+    </a>
+
+    <a class="portal-icon-card"
+       href="{{ url_for('student_documents') }}">
+        <span class="portal-icon">
+            <i class="bi bi-book"></i>
+        </span>
+        <span class="portal-icon-label">Tài liệu</span>
+    </a>
+
+</div>
+
+{% else %}
+<div class="info-box portal-info">
+    Nếu giáo viên đã tải danh sách Excel có <strong>Mã học sinh</strong>,
+    học sinh ưu tiên đăng nhập bằng chính Mã học sinh cho cả
+    <strong>tài khoản và mật khẩu</strong>.
+</div>
+
+<div class="auth-choice-grid">
+    <article class="portal-box">
+        <h3>Đăng ký Học sinh</h3>
+        <p>
+            Dành cho học sinh chưa có tài khoản từ danh sách Excel.
+            Yêu cầu đăng ký cần Admin duyệt.
+        </p>
+        <a class="btn" href="{{ url_for('register_account',role='student') }}">
+            Đăng ký tài khoản
+        </a>
+    </article>
+
+    <article class="portal-box">
+        <h3>Đăng nhập Học sinh</h3>
+        <p>
+            Học sinh có trong Excel có thể dùng Mã học sinh để đăng nhập ngay.
+        </p>
+        <a class="btn secondary" href="{{ url_for('login',role='student') }}">
+            Đăng nhập
+        </a>
+    </article>
+</div>
+{% endif %}
+
+{% endblock %}
