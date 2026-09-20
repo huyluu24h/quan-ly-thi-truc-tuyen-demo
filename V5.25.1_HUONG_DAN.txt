@@ -1,0 +1,22 @@
+QUẢN LÝ THI TRỰC TUYẾN — V5.25.1
+SỬA HÌNH CÂU 1, 3, 4 PHẦN I TRÊN WEBSITE
+
+1. Tắt server V5.25.0, sao lưu toàn bộ APP_DATA_DIR (instance/database.db,
+   uploads/, documents/), thay mã nguồn sang V5.25.1 và giữ nguyên dữ liệu.
+2. Xem cấu hình VPS: APP_ENV=production, SECRET_KEY >=32 ký tự bí mật,
+   ADMIN_INITIAL_PASSWORD bí mật, ENABLE_DEMO_ACCOUNTS=0, dùng HTTPS
+   qua reverse proxy, gắn /app/storage vào volume bền vững.
+3. Chạy kiểm thử: python -m pip install -r requirements.txt
+   python -m pytest tests/test_word_figure_preview.py tests/test_teacher_spaces.py -q
+4. Khởi động lại server; vào chức năng Đảo đề, upload LẠI đúng file Word gốc.
+   Không dùng lại bản preview đề cũ (vì nó lưu ảnh/URL do parser cũ tạo).
+5. Kiểm tra trực tiếp Câu 1/3/4 Phần I ở trang Xem đề gốc và Xem mã đề;
+   thực hiện kiểm thử thêm với tài khoản học sinh. Kiểm tra có thể bấm tải
+   Word và OLE MathType có thể sửa trong Microsoft Word trên Windows.
+6. Chạy smoke test với 2 tài khoản giáo viên, chắc chắn không nhìn thấy đề,
+   ảnh, kết quả, tài liệu của người khác trước khi mở cho học sinh vào.
+
+CHÚ Ý: Hình upload mới được chuẩn hóa chỉ phục vụ xem trên web;
+file Word tải về được giữ lại từ OOXML/MathType gốc. Hình từ đề đã upload
+trong V5.25.0 không tự thay URL; không xóa database, chỉ upload lại đề mẫu.
+Chưa kiểm thử HTTP/triển khai VPS thực tế trong môi trường xây dựng gói.

@@ -1,0 +1,11 @@
+V5.25.2 — HƯỚNG DẪN CẬP NHẬT
+
+1) Tắt web, sao lưu database và thư mục dữ liệu uploads/documents.
+2) Thay mã nguồn V5.25.1 bằng V5.25.2, KHÔNG ghi đè hay xóa dữ liệu giáo viên.
+3) Khởi động lại web. CSS dùng phiên bản cache-busting 5.25.2.
+4) Upload lại file Word Toán đã gửi tại Đảo đề / Đề kiểm tra / Ngân hàng (để tạo lại các URL preview đúng srcRect).
+5) Upload lại file PDF Hóa học đã gửi (để dữ liệu câu chữ không bị phân loại font sai như bản cũ).
+6) Kiểm tra Câu 1/3/4 Phần I trên web và so với Word gốc. Kiểm tra Câu 9 (phần I) PDF Hóa học: “Cho phản ứng: ...”, “khi lấy gấp 3 lần khối lượng ...” không dính chữ.
+
+Kiểm tra nội bộ đã làm: phân tích tọa độ/crop đúng 3 hình của DOCX mẫu; đo 192×170, 217×200, 200×167 px trong Chromium; chạy bộ đọc PDF thực tế, giữ dấu cách ở câu phản ứng và phần diễn giải; py_compile, kiểm tra ZIP.
+Giới hạn: môi trường tạo gói không có Flask/mammoth và không thể cài qua mạng, nên chưa kiểm thử máy chủ HTTP hoặc nhiều tài khoản trên VPS. Phải kiểm tra trên môi trường triển khai trước khi cho học sinh dùng thật.

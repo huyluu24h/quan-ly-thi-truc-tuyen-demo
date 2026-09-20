@@ -1,0 +1,20 @@
+V5.24.7 - kiểm tra sửa lỗi 2026-09-11
+
+1) File mẫu De_mau.docx:
+   - document.xml: 283 o:OLEObject (MathType)
+   - LibreOffice HTML: 312 ảnh tổng cộng
+   - Sau phân loại mới: 283 ObjectN = formula; 29 Picture/figure = hình minh họa
+   - 10 GIF nhỏ từng bị nhận nhầm formula nay là Picture: 7,8,6,14,18,19,20,21,23,26
+
+2) Python syntax:
+   python -m py_compile app.py math_conversion.py : PASS
+
+3) Xuất Word sau trộn:
+   - all.docx: giữ cơ chế preserve OLE đã có
+   - từng mã De_<ma>.docx: V5.24.7 chuyển sang preserve OLE tương tự
+   - nguồn PDF không có OLE MathType nên vẫn dùng fallback dựng Word
+
+4) AI:
+   - JSON Schema ép minItems=maxItems=tổng số câu yêu cầu
+   - validator vẫn kiểm tra số câu từng Phần I/II/III/IV và kiểu đáp án
+   - prompt hệ thống bổ sung bám lớp, chủ đề, mức độ, dạng toán, phạm vi, ngữ cảnh và ràng buộc phương pháp.

@@ -1,0 +1,23 @@
+QuanLyThiTrucTuyen V5.24.14
+
+1. WORD PREVIEW FIGURES
+- Bỏ hoàn toàn bước thay ảnh LibreOffice HTML bằng EMF/WMF -> SVG trong extract_word_blocks().
+- Giữ ảnh Picture/Image do LibreOffice render từ chính Word nguồn.
+- Sau build_questions(), geometry vẫn được đồng bộ từ OOXML wp:extent/VML.
+- Kiểm tra file mẫu Đề số 1 OTC-1-L12(3).docx:
+  + figure đầu: OOXML 192x170 px; LibreOffice HTML 192x170 px.
+  + figure thứ 3 (Câu 3): OOXML 217x200 px; LibreOffice HTML 217x200 px.
+  + figure thứ 4 (Câu 4): OOXML 200x167 px; LibreOffice HTML 200x167 px.
+
+2. PDF -> WORD MATHTYPE
+- build_shuffle_docx() chỉ tạo DOCX với TeX markers, KHÔNG Toggle TeX bên trong.
+- Route tải DOCX gọi Toggle TeX đúng MỘT lần.
+- Tránh lỗi V5.24.13: Toggle hai lần có thể chuyển MathType trở lại TeX.
+- Không dùng pywin32. Dùng cscript.exe + VBScript + Word COM + MathType 7.
+- VBScript xử lý từng TeX range từ cuối về đầu.
+- Sau lưu, bắt buộc kiểm tra số Equation.DSMT4 >= số TeX marker ban đầu và TeX marker còn lại = 0.
+- Nếu chưa chuyển đủ, không cho tải file Word sai.
+
+3. STATIC CHECKS
+- python -m py_compile app.py: PASS.
+- requirements.txt không chứa pywin32.

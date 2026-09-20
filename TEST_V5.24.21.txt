@@ -1,0 +1,12 @@
+V5.24.21 - PDF shuffle Word export changed to canonical LaTeX
+==============================================================
+1. DOCX source path remains OOXML-preserve: native MathType/OLE is unchanged.
+2. PDF source path no longer calls Word COM / MathType / Toggle TeX.
+3. PDF source Word output writes formulas as canonical TeX markers:
+   inline: $...$
+   display: \[...\]
+4. Adjacent PDF math fragments are coalesced before export without MathType-specific rewrites.
+5. PDF Word formulas use Cambria Math, matching the PDF-to-Word utility convention.
+6. Header table uses real line breaks (not literal \\n) in PDF-source exports.
+7. Per-code and all-code downloads are named *_LaTeX.docx for PDF sources.
+8. Source DOCX download buttons remain labeled MathType; source PDF buttons say LaTeX.

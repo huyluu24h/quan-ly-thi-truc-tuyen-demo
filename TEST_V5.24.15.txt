@@ -1,0 +1,7 @@
+V5.24.15 Windows export lock fix
+
+1. _build_all_shuffle_docx_file no longer reuses exports/Tat_ca_ma_de_<id>.docx.
+2. Each request gets a UUID path via _new_shuffle_export_path().
+3. Individual DOCX exports also get unique UUID paths.
+4. User-facing download names remain stable.
+5. Cleanup ignores PermissionError/OSError on locked files.

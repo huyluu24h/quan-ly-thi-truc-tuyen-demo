@@ -1,0 +1,18 @@
+V5.25.0 — ĐÁNH GIÁ BẢN ĐÓNG GÓI
+
+ĐÃ KIỂM TRA TẠI MÔI TRƯỜNG XÂY DỰNG:
+- app.py và tests/test_teacher_spaces.py: biên dịch cú pháp Python thành công.
+- 46 templates: parse Jinja2 thành công.
+- Khởi tạo và khởi tạo lặp migration trong SQLite-memory trên dữ liệu cũ.
+- Backfill chủ sở hữu cho exam nguồn ngân hàng và practice; exam không thể xác định owner gán admin.
+- teacher/student ownership helper với 2 GV và 2 HS; sinh viên lớp A không đọc được documents B trong SQL.
+- visibility folders truy vấn từ giáo viên đã tham gia.
+- ZIP sẽ được kiểm tra tính toàn vẹn và có đường tải cố định.
+
+CHƯA KIỂM THỬ TẠI MÔI TRƯỜNG XÂY DỰNG:
+- Full Flask integration test suite: Flask không được cài sẵn, kho cài package không truy cập được trong container.
+- HTTP end-to-end sau khi triển khai trên Windows/Internet.
+- Word + MathType/LibreOffice/XeLaTeX thực tế trên máy người dùng, không thay đổi pipeline từ V5.24.21.
+
+Chạy bổ sung trên máy có requirements.txt và pytest:
+python -m pytest tests/test_teacher_spaces.py -q

@@ -1,0 +1,21 @@
+V5.25.1 — CHỈ SỬA HÌNH VẼ WORD TRÊN WEB
+
+1. File DOCX mẫu: Đề số 1 OTC-1-L12(5).docx, Phần I, Câu 1/3/4.
+   LibreOffice HTML xuất GIF 748x669, 1011x495, 993x504 trong khi vùng nét
+   thực chỉ là 525x668, 528x495, 562x504; nên đồ thị bị nhỏ trong khung Word.
+   Không dùng a:srcRect để crop LẦN HAI trên ảnh GIF do LibreOffice đã render.
+   Chỉ cắt vùng trong suốt của bản xem GIF, bảo vệ 1-2% lề quanh nét.
+   Giữ kích thước hiển thị theo OOXML gốc lần lượt 192x170, 217x200, 200x167.
+   File DOCX gốc, OLE MathType và ảnh trong DOCX không bị sửa.
+
+2. Kiểm tra thực hiện tại môi trường tạo gói:
+   - Tạo HTML từ DOCX mẫu bằng LibreOffice (thành công).
+   - Chạy trực tiếp hàm chuẩn hóa ở mã nguồn: 3/3 hình chuyển ảnh preview
+     748x669 -> 535x669; 1011x495 -> 536x495; 993x504 -> 570x504.
+   - Mã nguồn app.py và các test: py_compile thành công.
+   - Không chạy được Flask + website end-to-end tại môi trường này vì thiếu
+     thư viện Flask, không truy cập được máy VPS của người dùng.
+
+3. Trên VPS: cài requirements, chạy pytest tests/test_word_figure_preview.py
+   rồi upload lại DOCX mới để tạo URL ảnh preview mới; xóa cache trình duyệt
+   khi cần; không xóa database và không sửa nguồn Word gốc.

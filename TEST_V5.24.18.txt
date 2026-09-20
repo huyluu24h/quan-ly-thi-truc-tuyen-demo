@@ -1,0 +1,16 @@
+V5.24.18 TEST NOTES
+====================
+
+1. Word source: Đề số 1 OTC-1-L12(4).docx
+   - Part I Q1: wp:extent ~= 192x170 CSS px, a:srcRect l=29412 t=19195 r=26706 b=37288
+   - Part I Q3: wp:extent ~= 217x200 CSS px, a:srcRect l=28672 t=18260 r=31664 b=6925
+   - Part I Q4: wp:extent ~= 200x167 CSS px, a:srcRect l=29331 t=16847 r=33335 b=21786
+   - LibreOffice GIF canvases are substantially larger than the visible crop; applying only extent makes the graph content look too small. V5.24.18 applies srcRect first, then extent.
+
+2. PDF -> Word MathType
+   - The reported 1096 TeX / 49 Equation.DSMT4 / 117 residual case is addressed by bulk region Toggle TeX plus the no-operator workaround.
+   - Full MathType COM end-to-end must be verified on Windows with Microsoft Word + MathType 7 installed; Linux packaging environment cannot instantiate Equation.DSMT4.
+
+3. Static checks
+   - app.py compiles with py_compile.
+   - ZIP integrity checked with unzip -t.

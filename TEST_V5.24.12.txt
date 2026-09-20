@@ -1,0 +1,16 @@
+V5.24.12 - WORD SHUFFLE FIX
+
+1. DOCX source
+- Figure geometry is re-read per question from word/document.xml wp:extent / VML, not HTML guessed size.
+- Downloaded shuffled DOCX uses direct OOXML cloning; source media and Equation.DSMT4 embeddings remain unchanged.
+- Source sample check: 283 Equation.DSMT4 objects; 22 "Lời giải" headings.
+
+2. PDF source -> DOCX
+- LaTeX blocks are emitted with MathType Toggle-TeX delimiters.
+- On Windows, Word COM calls MTCommand_TeXToggle (with namespaced fallback).
+- Export is accepted only when Equation.DSMT4 exists afterward; otherwise it fails with a clear setup message.
+- Requires Microsoft Word, MathType 7 and pywin32.
+
+3. Solutions
+- PDF-built Word exports now append Lời giải for every question before final answer tables.
+- DOCX-preserve path keeps solution XML from the source question chunks.

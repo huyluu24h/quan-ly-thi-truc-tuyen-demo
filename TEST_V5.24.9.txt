@@ -1,0 +1,14 @@
+V5.24.9 - kiểm tra 2026-09-12
+
+1. File Word mẫu Đề số 1 OTC-1-L12(3).docx:
+   - Tiêu đề nguồn dùng Phần 1, Phần 2, Phần 3 bằng chữ số.
+   - Phần 1 ghi rõ câu 1 đến câu 12.
+   - Parser mới nhận cả Arabic 1-4 và Roman I-IV, nên Phần 2 bắt đầu lại Câu 1 và không sinh Câu 13 Phần I.
+
+2. PDF LaTeX:
+   - Preamble không còn setmainfont DejaVu Serif cứng.
+   - Ưu tiên Times New Roman trên Windows/MiKTeX.
+   - Fallback DejaVu Serif rồi Latin Modern Roman trên Linux/Docker.
+   - Smoke test XeLaTeX với tiếng Việt, phân số, lim và y_{CĐ}: PASS.
+
+3. python -m py_compile app.py + test file: PASS.

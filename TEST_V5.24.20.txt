@@ -1,0 +1,20 @@
+V5.24.20 validation
+====================
+1. python -m py_compile app.py: PASS
+2. Direct OOXML export tested with uploaded KIỂM TRA CUỐI HỌC KỲ II KHỐI 11(1).docx:
+   - split: Part I=12, Part II=2, Part III=4, Part IV=3
+   - generated 2 versions: PASS
+   - header frame contains Sở/Trường/Kỳ thi/Môn/Thời gian/Mã đề: PASS
+   - final answer matrix contains all codes and Parts I/II/III: PASS
+   - MathType OLE count after 2 versions = 282 (141 x 2): PASS
+   - LibreOffice opens generated DOCX and renders header + final answer page: PASS
+3. PDF->Word MathType Windows automation:
+   - no pywin32 dependency
+   - adjacent PDF latex fragments coalesced before Word export
+   - batch size=8, each batch uses a fresh Word.Application and quits it
+   - serialized with threading.Lock to avoid concurrent MathType sessions
+   - final validation still requires Equation.DSMT4 and zero TeX markers
+   NOTE: MathType 7 COM itself can only be executed on the user's Windows host.
+4. XeLaTeX:
+   - searches PATH/XELATEX_PATH/common MiKTeX paths
+   - compile timeout 240s

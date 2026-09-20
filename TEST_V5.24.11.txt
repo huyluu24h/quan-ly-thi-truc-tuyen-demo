@@ -1,0 +1,21 @@
+V5.24.11 - WORD SHUFFLE DIRECT OOXML
+
+Muc tieu: file Word sau dao van la Word goc co MathType OLE editable.
+
+Thay doi chinh:
+1. Khong dung python-docx save() de xuat Word shuffle nua.
+2. Copy nguyen package DOCX nguon; chi thay word/document.xml bang cac block XML clone tu chinh file goc.
+3. word/embeddings/*.bin va word/media/* giu nguyen byte.
+4. Mot ma de: giu nguyen ShapeID/ObjectID MathType cua tung cau.
+5. Nhieu ma de trong all.docx: chi ma de thu 2 tro di moi doi ID de tranh trung; van giu prefix _x0000_i va cap ShapeID cua OLE.
+6. Figure/drawing giu nguyen extent, crop, anchor va style width/height.
+7. Xem Word tren web khong dung Mammoth MathType-image nua; chuyen sang trang Kiem tra LaTeX/MathJax.
+
+Kiem thu voi De so 1 OTC-1-L12(3).docx:
+- Part 1 = 12 cau, Part 2 = 4 cau, Part 3 = 6 cau.
+- 283 Equation.DSMT4 OLE trong nguon.
+- Test 2 ma de = 566 Equation.DSMT4 OLE trong document.xml.
+- word/embeddings: 283/283 file, SHA-256 khong thay doi.
+- word/media: 303/303 file, SHA-256 khong thay doi.
+- Cac kich thuoc drawing/shape cua Cau 1, 3, 4 Phan I giong het nguon sau khi dao.
+- LibreOffice mo va convert file test OOXML truc tiep sang PDF thanh cong.

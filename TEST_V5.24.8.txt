@@ -1,0 +1,14 @@
+V5.24.8 - kiểm tra 2026-09-12
+
+1. Python compile: app.py, math_conversion.py.
+2. Word preserve:
+   - đồng bộ v:shape id và OLEObject ShapeID;
+   - kiểm tra word/media và word/embeddings giữ nguyên SHA-256 so với DOCX upload;
+   - không raster hóa MathType.
+3. PDF export:
+   - từng mã và tất cả mã có route PDF riêng;
+   - block type=latex biên dịch trực tiếp bằng XeLaTeX; chỉ role=figure dùng ảnh;
+   - Docker cài texlive-xetex để biên dịch PDF.
+4. Luyện đề:
+   - nút tải Excel tại trang Theo dõi học sinh luyện đề;
+   - sheet Danh sách luyện đề và Tổng hợp học sinh.

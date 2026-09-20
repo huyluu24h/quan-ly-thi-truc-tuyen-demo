@@ -1,0 +1,19 @@
+V5.24.16 — Word OOXML fallback + Windows temp export
+
+1. DOCX upload / shuffle
+- LibreOffice DOCX->HTML uses a unique UserInstallation profile per conversion.
+- Source DOCX is copied to a short ASCII temp path before LibreOffice conversion.
+- If LibreOffice returns non-zero or no HTML, parser falls back to document.xml/OLE/OMML/media directly.
+- OOXML fallback does not rewrite the uploaded DOCX.
+- MathType/OMML is converted to canonical LaTeX only for web parsing; source DOCX remains untouched for OOXML-preserving shuffled Word export.
+
+2. PDF -> shuffled Word MathType
+- On Windows generated DOCX work files are created in %TEMP%/QuanLyThiTrucTuyen_exports by default.
+- Physical file names include UUID, preventing reuse of a Word/MathType/browser-locked pathname.
+- SHUFFLE_EXPORT_DIR may override the temp folder if desired.
+- Old exports are cleaned best-effort; locked files are skipped.
+
+3. Static checks
+- python -m py_compile app.py: PASS
+- isolated LibreOffice DOCX->HTML smoke test with the supplied Word sample: PASS (source.html created)
+- ZIP integrity: checked during packaging.

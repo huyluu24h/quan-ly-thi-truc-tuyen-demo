@@ -1,0 +1,25 @@
+QUẢN LÝ THI TRỰC TUYẾN V5.25.0 — NHIỀU GIÁO VIÊN
+
+1. NÂNG CẤP AN TOÀN
+Tắt ứng dụng cũ. Sao lưu nguyên thư mục APP_DATA_DIR, nhất là instance/database.db, uploads/, documents/ và instance/rosters/ nếu có. Thay mã nguồn bằng V5.25.0, giữ nguyên APP_DATA_DIR. Khởi động lại. Không xóa database và không xóa file đề đã upload.
+Khi khởi động, schema được thêm owner cho exams, teacher_students, teacher_invites, exam_invites, exam_students. Đề cũ có nguồn ngân hàng được quy về giáo viên sở hữu ngân hàng. Những đề cũ không xác định được người tạo: nếu chỉ có một giáo viên không phải admin sẽ giao cho giáo viên đó; nếu có nhiều giáo viên, giao tạm cho admin để kiểm tra và phân quyền tại Quản trị. Đề đã có bài làm không chuyển tùy tiện sang giáo viên khác vì bảo vệ kết quả học sinh.
+
+2. GIÁO VIÊN
+Đăng ký /register/teacher; admin vào /admin duyệt tài khoản. Mỗi giáo viên đăng nhập bằng tài khoản riêng, vào Giáo viên > Quản lý lớp/nhóm & học sinh của tôi, tạo link mời theo lớp/nhóm. Sao chép link đầy đủ và gửi đến học sinh. Giáo viên có kho đề, Tài liệu, Ngân hàng, Đảo đề và Tạo đề của riêng mình; link riêng /teacher/exam/.../invite chỉ hiện khi đề đã xuất bản.
+
+3. HỌC SINH
+Đăng ký tài khoản (hoặc dùng tài khoản cũ) rồi đăng nhập. Mở link lớp/nhóm mà giáo viên đã gửi, bấm Xác nhận tham gia. Từ đó chỉ thấy tài liệu, thư mục luyện đề và đề kiểm tra của giáo viên mình đã tham gia. Nếu giáo viên chia sẻ link riêng cho một đề, học sinh cần chấp nhận link đó trước khi đề xuất hiện. Một học sinh có thể tham gia nhiều giáo viên, mỗi kho vẫn tách biệt.
+
+4. DANH SÁCH EXCEL
+Mỗi giáo viên có file riêng dưới instance/rosters. Với tài khoản HS mới tạo bởi Excel, mật khẩu tạm được tạo ngẫu nhiên; giáo viên tải danh sách tài khoản/mật khẩu tạm trên trang /teacher để phát riêng, rồi xóa tệp mật khẩu tạm. Học sinh có tài khoản từ trước sẽ không bị giáo viên khác đặt lại mật khẩu; em cần tự chấp nhận link mời của giáo viên mới. Học sinh và giáo viên có trang Đổi mật khẩu.
+
+5. CẤU HÌNH AN TOÀN KHI ĐƯA LÊN MẠNG
+APP_ENV=production; ENABLE_DEMO_ACCOUNTS=0; ADMIN_INITIAL_PASSWORD và SECRET_KEY phải ngẫu nhiên, riêng tư, không dùng giá trị mẫu. Dùng HTTPS; APP_DATA_DIR phải là vùng dữ liệu bền vững, không public; không xuất bản tập tin database.db hoặc tệp tài khoản tạm. Link 127.0.0.1 chỉ dùng trên máy chủ; để học sinh từ Internet vào được, phải triển khai website trên domain/host có thể truy cập bên ngoài.
+
+6. KHÔNG ĐỔI BỘ XỬ LÝ TOÁN
+Bản này kế thừa phần Word nguồn bảo toàn MathType/OOXML và PDF nguồn xuất Word LaTeX của V5.24.21, cùng các quy tắc đảo đề và đáp án cũ. Các thay đổi tập trung tài khoản/quyền và chia sẻ.
+
+7. KIỂM THỬ
+Trong môi trường cài requirements.txt và pytest, chạy:
+  python -m pytest tests/test_teacher_spaces.py -q
+Thử 2 giáo viên + 2 học sinh với dữ liệu riêng, tạo link, xác nhận học sinh không thể mở tài nguyên từ ID/link của giáo viên khác. Các kiểm tra tĩnh, migration SQL và Jinja đã chạy khi đóng gói; HTTP/Windows Word/MathType chưa được chạy toàn bộ trong môi trường tạo gói do không có Flask/Office ở đây.
